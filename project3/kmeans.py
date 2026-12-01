@@ -38,7 +38,7 @@ def save_clusters(X, labels, k, name):
 
 
 def cluster_dataset(name):
-    X = np.loadtxt(f"Data/{name}.csv", delimiter=",")
+    X = np.loadtxt(f"project3/Data/{name}.csv", delimiter=",")
     best_k = choose_k(X, name)
 
     labels, centers = run_kmeans(X, best_k)
