@@ -31,7 +31,7 @@ def choose_k(X, name):
 
 
 def save_clusters(X, labels, k, name):
-    folder = f"Output/{name}/k{k}"
+    folder = f"project3/Output/{name}/k{k}"
     os.makedirs(folder, exist_ok=True)
     for i in range(k):
         np.savetxt(f"{folder}/cluster_{i}.csv", X[labels == i], delimiter=",")
@@ -41,9 +41,10 @@ def cluster_dataset(name):
     X = np.loadtxt(f"project3/Data/{name}.csv", delimiter=",")
     best_k = choose_k(X, name)
 
-    labels, centers = run_kmeans(X, best_k)
-    save_clusters(X, labels, best_k, name)
-    plot_clusters(X, labels, centers, title=f"{name} | k = {best_k}")
+    for k in [best_k - 1, best_k, best_k + 1]:
+        labels, centers = run_kmeans(X, k)
+        save_clusters(X, labels, k, name)
+        plot_clusters(X, labels, centers, title=f"{name} | k = {k}")
 
 if __name__ == '__main__':
     cluster_dataset("Dataset 1")
