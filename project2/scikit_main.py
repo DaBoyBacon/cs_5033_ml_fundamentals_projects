@@ -28,7 +28,7 @@ def main(csv_name):
     plot_residuals(reg, x, y)
 
 
-main("project2\\Data\\2D H.csv")
+main("project2\\Data\\3D H.csv")
 
 
 
