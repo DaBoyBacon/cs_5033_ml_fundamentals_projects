@@ -14,7 +14,7 @@ class GridWorld:
     ]
 
 
-    def __init__(self, b_reward=0.5, a_reward=10.0, gamma=0.9):
+    def __init__(self, b_reward=5.0, a_reward=10.0, gamma=0.9):
         self.b_reward = b_reward
         self.a_reward = a_reward
         self.gamma = gamma
