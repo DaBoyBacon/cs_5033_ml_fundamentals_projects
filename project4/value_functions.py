@@ -6,9 +6,12 @@ from gridworld import GridWorld
 def action_values(world: GridWorld, V, state):
     q = np.zeros(4)
 
-    for index in range(len(world.MOVES)):
-        next_state, reward = world.step(state, index)
-        q[index] = reward + world.gamma * V[next_state]
+    
+    for possible_moves in range(len(world.MOVES)):
+        # Find rewards for each possible move
+        next_state, reward = world.step(state, possible_moves)
+        # After finding the reward for possible move x, calculate the current state's approximate rewards from that state
+        q[possible_moves] = reward + world.gamma * V[next_state]
 
     return q
 
@@ -42,7 +45,16 @@ def policy_evaluation(world: GridWorld, policy, max_iter=10):
     return history, deltas
 
 
+
 # finding optimal policy methods
+def random_policy(world):
+    n_actions = len(world.MOVES)
+    return np.full((world.N, world.N, n_actions), 1/n_actions)
+
+def optimal_policy(world):
+    V_star = value_iteration(world)
+    return greedy_policy(world, V_star), V_star
+
 
 def value_iteration(world: GridWorld, theta=1e-6):
     V = np.zeros((world.N, world.N))
