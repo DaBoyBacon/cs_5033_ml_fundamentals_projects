@@ -34,6 +34,7 @@ class GridWorld:
         r, c = state[0] + delta_r, state[1] + delta_c
 
         # check if it is in bounds
+        # if it is in bounds, then it returns a reward of 0?
         if 0 <= r < self.N and 0 <= c < self.N:
             return (r, c), 0.0
 
