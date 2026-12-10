@@ -15,16 +15,16 @@ def main(questions: list):
         print()
         print("Random Policy Implementation")
         policy = random_policy(gw)
-        history, deltas = policy_evaluation(gw, policy)
+        history2, deltas2 = policy_evaluation(gw, policy)
         num = 1
-        for array in history:
+        for array in history2:
             print("Step ", num, ":")
             print(array)
             num += 1
 
         print("=============")
         num = 1
-        for array in deltas:
+        for array in deltas2:
             print("Step ", num, ":")
             print(array)
             num += 1
@@ -37,16 +37,29 @@ def main(questions: list):
         print()
         print("Optimal Policy Implementation")
         policy, Vstar = optimal_policy(gw)
-        history, deltas = policy_evaluation(gw, policy)
+        history1, deltas1 = policy_evaluation(gw, policy)
         num = 1
-        for array in history:
+        for array in history1:
             print("Step ", num, ":")
             print(array)
             num += 1
 
         print("=============")
         num = 1
-        for array in deltas:
+        for array in deltas1:
+            print("Step ", num, ":")
+            print(array)
+            num += 1
+
+    if 7 in questions:
+        # subtract history 1 from history 2
+        # print result
+
+        print("DIFFERENCES")
+        diff_in_results = np.subtract(history2, history1)
+
+        num = 0
+        for array in diff_in_results:
             print("Step ", num, ":")
             print(array)
             num += 1
@@ -100,8 +113,9 @@ def main(questions: list):
     
 
 questions_to_answer = list()
-questions_to_answer.append(3)
-questions_to_answer.append(5)
-questions_to_answer.append(9)
+#questions_to_answer.append(3)
+#questions_to_answer.append(5)
+#questions_to_answer.append(7)
+#questions_to_answer.append(9)
 questions_to_answer.append(12)
 main(questions_to_answer)
